@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LanPort: UDP-порт для подключений по LAN/IP. 0 = порт из настроек сервера (по умолчанию 27015).
+  AllowUnauthenticatedLan: процесс сервера при хостинге из игры не подключён к Steam как game server,
+    поэтому проверить Steam-тикет LAN-игрока он не может. true = пускать LAN-игроков без проверки
+    (идентификация по нику и IP), false = отклонять их, если проверка недоступна.
+-->
+<DualNetworking LanPort="0" AllowUnauthenticatedLan="true" />
