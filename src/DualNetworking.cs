@@ -3,11 +3,31 @@ using System.Linq;
 using System.Reflection;
 using System.Xml.Linq;
 using Barotrauma;
-using Barotrauma.LuaCs;
 using Barotrauma.Networking;
+using Barotrauma.Plugins;
 using HarmonyLib;
 using Lidgren.Network;
 using Microsoft.Xna.Framework;
+
+// Metadata required by the game's plugin loader (see Barotrauma.Plugins.PluginLoader.GetMetadata)
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyCompany("don-pardon42")]
+[assembly: AssemblyMetadata("GameVersion", "1.15.34.1")]
+[assembly: AssemblyMetadata("RepositoryUrl", "https://github.com/don-pardon42/barotrauma-dual-networking")]
+
+// The networking classes are internal to the game: let the runtime skip access checks to them
+[assembly: System.Runtime.CompilerServices.IgnoresAccessChecksTo("DedicatedServer")]
+[assembly: System.Runtime.CompilerServices.IgnoresAccessChecksTo("BarotraumaCore")]
+
+namespace System.Runtime.CompilerServices
+{
+    [AttributeUsage(AttributeTargets.Assembly, AllowMultiple = true)]
+    internal sealed class IgnoresAccessChecksToAttribute : Attribute
+    {
+        public IgnoresAccessChecksToAttribute(string assemblyName) { AssemblyName = assemblyName; }
+        public string AssemblyName { get; }
+    }
+}
 
 namespace DualNetworking
 {
@@ -17,7 +37,7 @@ namespace DualNetworking
     /// directly by LAN/IP address. Both peers report to the same GameServer callbacks;
     /// outgoing traffic is routed to the peer that owns the connection.
     /// </summary>
-    public sealed class DualNetworkingPlugin : IAssemblyPlugin
+    public sealed class DualNetworkingPlugin : IBarotraumaPlugin
     {
         private const string PackageName = "DualNetworking";
         private const string HarmonyId = "dualnetworking.p2p.lan";
@@ -36,9 +56,7 @@ namespace DualNetworking
 
         private Harmony harmony;
 
-        public void PreInitPatching() { }
-
-        public void Initialize()
+        public void Init()
         {
             LoadConfig();
 
@@ -58,7 +76,7 @@ namespace DualNetworking
             }
         }
 
-        public void OnLoadCompleted() { }
+        public void OnContentLoaded() { }
 
         public void Dispose()
         {

@@ -1,4 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ModConfig>
-  <Assembly File="%ModDir%/CSharp/Server/DualNetworking.cs" Target="Server" IsScript="true" UseInternalAccessName="false" />
-</ModConfig>
